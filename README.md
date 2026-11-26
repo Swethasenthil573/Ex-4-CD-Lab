@@ -15,6 +15,41 @@ To write a YACC program to recognize a valid variable which starts with a letter
 # PROGRAM
 ```
 %{
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+extern int yylex();
+void yyerror(const char *msg);
+
+%}
+
+%union {
+    char *str;
+}
+
+%token <str> IDENTIFIER
+
+%%
+start:
+    IDENTIFIER '\n' {
+        printf("Valid variable: %s\n", $1);
+        free($1);  // clean up strdup memory
+    }
+    ;
+%%
+
+int main() {
+    printf("Enter a variable name:\n");
+    return yyparse();
+}
+
+void yyerror(const char *msg) {
+    printf("Invalid variable name\n");
+}
+```
+```
+%{
 #include "y.tab.h"
 #include <string.h>
 %}
@@ -30,7 +65,8 @@ int yywrap() {
 }
 ```
 # Output
-<img width="698" height="302" alt="Screenshot 2026-11-26 150101" src="https://github.com/user-attachments/assets/36400d6c-92b2-43c1-92b4-5e06313da497" />
+<img width="1036" height="647" alt="Screenshot 2026-11-26 150503" src="https://github.com/user-attachments/assets/4674f1bd-17ae-4c18-bff8-d5586abfd952" />
+
 
 # Result
 A YACC program to recognize a valid variable which starts with a letter followed by any number of letters or digits is executed successfully and the output is verified.
