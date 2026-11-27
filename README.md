@@ -65,7 +65,7 @@ int yywrap() {
 }
 ```
 # Output
-<img width="1036" height="647" alt="Screenshot 2026-11-26 150503" src="https://github.com/user-attachments/assets/4674f1bd-17ae-4c18-bff8-d5586abfd952" />
+<img width="1133" height="651" alt="image" src="https://github.com/user-attachments/assets/70db61aa-096c-4830-baf7-9017f80bb139" />
 
 
 # Result
